@@ -13,7 +13,7 @@
     <meta property="og:title" th:attr="content=#{seo.og.title}" content="Phi Tiet - Senior Software Engineer">
     <meta property="og:description" th:attr="content=#{seo.og.description}" content="Senior Software Engineer specializing in Java, Kotlin, and Spring Boot. Building robust backend systems and mentoring teams.">
     <meta property="og:url" th:content="${#locale.language == 'nl'} ? 'https://phitiet.nl/nl/' : 'https://phitiet.nl/'" content="https://phitiet.nl/">
-    <meta property="og:site_name" content="Phi Tiet Portfolio">
+    <meta property="og:site_name" content="Phi Tiet">
     <meta property="og:locale" th:attr="content=${#locale.language == 'nl'} ? 'nl_NL' : 'en_US'" content="en_US">
     <meta property="og:locale:alternate" th:attr="content=${#locale.language == 'nl'} ? 'en_US' : 'nl_NL'" content="nl_NL">
     <meta property="og:image" content="https://phitiet.nl/images/social-card.jpg">
@@ -62,6 +62,16 @@
         }
     </script>
     
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Phi Tiet",
+            "alternateName": "phitiet.nl",
+            "url": "https://phitiet.nl/"
+        }
+    </script>
+
     <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.ico}">
     <link rel="preload" th:href="@{/fonts/inter-latin.woff2}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" th:href="@{/site.css}">

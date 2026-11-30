@@ -8,7 +8,7 @@
     <div class="hero-copy">
         <div class="hero-heading">
             <p class="eyebrow" th:text="#{hero.hiring.kicker}">Let's build what's next</p>
-            <h1 th:unless="${intro}" class="hero-name" th:text="#{story.hire.title}">Hire me.</h1>
+            <h1 th:unless="${intro}" class="hero-name"><span class="sr-only" th:text="|#{hero.heading.prefix}: |">Phi Tiet, Freelance Senior Java and Kotlin Engineer: </span><th:block th:text="#{story.hire.title}">Hire me.</th:block></h1>
             <h3 th:if="${intro}" class="hero-name" th:text="#{story.hire.title}">Hire me.</h3>
             <p class="hero-role" th:text="#{hero.title}">Senior Software Engineer</p>
         </div>

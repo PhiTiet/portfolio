@@ -27,6 +27,7 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -64,7 +65,9 @@ class PortfolioApplicationTest {
                 .andExpect(content().string(containsString(heading)))
                 .andExpect(content().string(containsString(projectDescription)))
                 .andExpect(content().string(containsString(jobTitle)))
-                .andExpect(content().string(containsString("<link rel=\"canonical\" href=\"https://phitiet.nl" + path + "\">")));
+                .andExpect(content().string(containsString("<link rel=\"canonical\" href=\"https://phitiet.nl" + path + "\">")))
+                .andExpect(content().string(matchesPattern("(?s)(?!.*<title>.*<title>).*<title>Phi Tiet – Freelance Senior Java.*")))
+                .andExpect(content().string(containsString("\"@type\": \"WebSite\"")));
     }
 
     @ParameterizedTest
