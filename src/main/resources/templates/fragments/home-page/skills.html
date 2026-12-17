@@ -1,80 +1,30 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
-<head>
-</head>
-
 <body>
 <div th:fragment="skills" class="section-layout">
-    <div class="section-heading">
-        <span class="badge mb-4" th:text="#{skills.badge}">What I Work With</span>
-        <h2 id="skills-heading" class="section-title" th:text="#{skills.title}">Technical Skills</h2>
-        <p class="section-description" th:text="#{skills.description}">
-            Years of hands-on experience building scalable backend systems, 
-            coaching teams, and shipping production-grade software.
-        </p>
-    </div>
-
-    <div class="section-body">
-    <div class="skills-grid">
-        <div th:each="skill, iterStat : ${details.skills}" 
-              class="skill-item">
-            <div class="flex justify-between items-center mb-3">
-                <div class="flex items-center gap-2">
-                    <svg th:replace="~{fragments/general/icons :: icon(${skill.icon}, 'text-lg')}"></svg>
-                    <span class="font-semibold text-[0.9375rem] text-[var(--color-text-primary)]" th:text="${skill.name}"></span>
-                </div>
-                <span class="text-xs font-medium text-[var(--color-text-muted)] bg-[var(--color-bg-secondary)] py-0.5 px-2 rounded-full" th:text="${skill.proficiency} + '/10'"></span>
-            </div>
-            <div class="progress-track" role="progressbar"
-                 th:attr="aria-valuenow=${skill.proficiency * 10},aria-label=${skill.name}"
-                 aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-fill" 
-                     th:style="'--proficiency: ' + ${skill.proficiencyPercentage} + '%; width: var(--proficiency, 0%)'"
-                     th:title="${skill.name} + ' - ' + ${skill.proficiency} + ' out of 10'"></div>
-            </div>
+    <div class="section-heading"><h2 id="skills-heading" class="section-title" th:text="#{skills.title}"></h2></div>
+    <div class="technology">
+        <div th:replace="~{fragments/home-page/skills :: tools('Backend', 'kotlin,java,spring,apachekafka,postgresql', 'Kotlin,Java,Spring Boot,Kafka,PostgreSQL')}"></div>
+        <div th:replace="~{fragments/home-page/skills :: tools(#{skills.infrastructure}, 'kubernetes,azure,docker,githubactions,argocd', 'Kubernetes,Azure,Docker,GitHub Actions,Argo CD')}"></div>
+        <div class="tool-group">
+            <h3 th:text="#{skills.engineering}"></h3>
+            <ul class="practices"><li th:each="practice : ${#strings.arraySplit(#messages.msg('skills.practices'), ',')}" th:text="${practice}"></li></ul>
         </div>
-    </div>
-
-    <div class="mt-8">
-        <div class="expertise-grid">
-            <div class="expertise-card">
-                <div class="icon-box icon-box-accent">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="expertise-title" th:text="#{skills.expertise.backend}">Backend Development</h3>
-                    <p class="expertise-description" th:text="#{skills.expertise.backend.desc}">Java, Kotlin, Spring Boot, Microservices</p>
-                </div>
-            </div>
-            <div class="expertise-card">
-                <div class="icon-box icon-box-accent">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="expertise-title" th:text="#{skills.expertise.cloud}">Cloud & DevOps</h3>
-                    <p class="expertise-description" th:text="#{skills.expertise.cloud.desc}">Kubernetes, AKS, GitHub Actions, ArgoCD</p>
-                </div>
-            </div>
-            <div class="expertise-card">
-                <div class="icon-box icon-box-accent">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="expertise-title" th:text="#{skills.expertise.leadership}">Leadership</h3>
-                    <p class="expertise-description" th:text="#{skills.expertise.leadership.desc}">Coaching, Clean Code, Architecture</p>
-                </div>
-            </div>
+        <div class="ai-workflow">
+            <img th:src="@{/images/opencode.png}" alt="" width="36" height="36" loading="lazy">
+            <h3 th:text="#{skills.ai}"></h3>
+            <p th:text="#{skills.ai.workflow}"></p>
         </div>
-    </div>
     </div>
 </div>
+<div th:fragment="tools(title, icons, names)" class="tool-group">
+    <h3 th:text="${title}"></h3>
+    <ul th:with="labels=${#strings.arraySplit(names, ',')}">
+        <li th:each="icon, row : ${#strings.arraySplit(icons, ',')}">
+            <img th:src="@{/images/{icon}-original.svg(icon=${icon})}" alt="" loading="lazy" width="28" height="28">
+            <span th:text="${labels[row.index]}"></span>
+        </li>
+    </ul>
+</div>
 </body>
-
 </html>

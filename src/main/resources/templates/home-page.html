@@ -7,6 +7,41 @@
 
     <section th:replace="~{fragments/home-page/hero :: hero}"></section>
 
+    <section id="work" class="container highlights" aria-labelledby="work-heading">
+        <h2 id="work-heading" class="section-title" th:text="#{work.title}"></h2>
+        <div class="stories">
+            <a href="#timeline-ahold">
+                <div class="preview recovery" aria-hidden="true">
+                    <img th:src="@{/images/ah-mark.webp}" alt="" width="192" height="200">
+                    <span class="connection"></span>
+                    <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M23 69a18 18 0 0 1-2-36 24 24 0 0 1 47 2 17 17 0 0 1-2 34Z"/>
+                        <path d="M32 46l8 8 16-17"/>
+                    </svg>
+                </div>
+                <h3 th:text="#{work.recovery}"></h3><p th:text="#{work.recovery.text}"></p>
+            </a>
+            <a href="#personal-projects">
+                <div class="preview apps" aria-hidden="true">
+                    <img th:src="@{/images/buurtseintje-icon.webp}" alt="" width="192" height="192">
+                    <img th:src="@{/images/topics-icon.webp}" alt="" width="192" height="192">
+                </div>
+                <h3 th:text="#{work.apps}"></h3><p th:text="#{work.apps.text}"></p>
+            </a>
+            <a href="#timeline-rabobank">
+                <div class="preview mortgage" aria-hidden="true">
+                    <img th:src="@{/images/rabobank.png}" alt="" width="180" height="180">
+                    <span class="connection"></span>
+                    <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 41 44 10l37 31M15 35v38q0 4 4 4h50q4 0 4-4V35"/>
+                        <path d="M32 48l8 8 16-17"/>
+                    </svg>
+                </div>
+                <h3 th:text="#{work.mortgage}"></h3><p th:text="#{work.mortgage.text}"></p>
+            </a>
+        </div>
+    </section>
+
     <section id="recommendations" class="section section-alt" aria-labelledby="recommendations-heading">
         <div class="container">
             <div th:replace="~{fragments/home-page/recommendation :: recommendation}"></div>
@@ -48,12 +83,13 @@
             <div>
                 <div class="contact-grid">
                     <div class="contact-intro">
-                    <span class="badge mb-4" th:text="#{contact.badge}">Let's Connect</span>
+                    <a class="envelope" href="#contact-form" th:aria-label="#{contact.form.title}">
+                        <svg viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 22h62v38H5zM5 60l23-20m16 0 23 20"/>
+                            <path class="flap" d="M5 22l31 23 31-23Z" fill="var(--color-bg-secondary)"/>
+                        </svg>
+                    </a>
                     <h2 id="contact-heading" class="section-title" th:text="#{contact.title}">Get In Touch</h2>
-                    <p class="text-lg mb-8 max-w-[32rem] text-[var(--color-text-secondary)]" th:text="#{contact.description}">
-                        Have a project in mind or just want to chat about software engineering? 
-                        I'm always open to discussing new opportunities and ideas.
-                    </p>
                     <div class="contact-links">
                         <a href="https://www.linkedin.com/in/phi-tiet-804886220/" target="_blank" rel="noopener noreferrer" class="contact-card">
                             <div class="icon-circle"><svg th:replace="~{fragments/general/icons :: linkedin(iconClass='w-6 h-6')}"></svg></div>
@@ -66,7 +102,7 @@
                     </div>
                     </div>
                     
-                    <div class="contact-form-panel">
+                    <div class="contact-form-panel" id="contact-form">
                         <h3 class="text-lg font-semibold text-[var(--color-text-primary)] mb-6" th:text="#{contact.form.title}">Send a Message</h3>
                         <form x-data="contactForm"
                               @submit.prevent="submit()"

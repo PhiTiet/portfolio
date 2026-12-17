@@ -4,18 +4,27 @@
 <body>
 <section th:fragment="hero" id="about-me" class="hero" x-data @open-about.window="$refs.aboutDialog.showModal()">
     <div class="container">
-        <div th:replace="~{fragments/home-page/hero-content :: content(false)}"></div>
+        <div class="hero-layout">
+            <div class="hero-copy">
+                <h1 class="hero-name">Phi Tiet<span aria-hidden="true">.</span></h1>
+                <p class="hero-role" th:text="#{hero.role}"></p>
+                <p class="hero-description"><span th:text="#{hero.bio}"></span> <a href="#hobbies" th:text="#{hero.chess}"></a></p>
+                <div class="hero-actions">
+                    <a href="#work" class="button btn-accent"><span th:text="#{hero.work}"></span><span aria-hidden="true">↓</span></a>
+                    <a href="#contact" class="button button-secondary" th:text="#{hero.contact}"></a>
+                </div>
+            </div>
+            <figure class="portrait"><img th:src="@{/images/portrait-576.webp}" alt="Phi Tiet" width="576" height="672" fetchpriority="high"></figure>
+        </div>
         <div class="hero-footnote">
             <div class="hero-links">
                 <a href="https://github.com/PhiTiet" target="_blank" rel="noopener noreferrer" th:attr="aria-label=#{hero.github.profile}"><svg th:replace="~{fragments/general/icons :: github(iconClass='w-4 h-4')}"></svg>GitHub</a>
                 <a href="https://www.linkedin.com/in/phi-tiet-804886220/" target="_blank" rel="noopener noreferrer" th:attr="aria-label=#{hero.linkedin.profile}"><svg th:replace="~{fragments/general/icons :: linkedin(iconClass='w-4 h-4')}"></svg>LinkedIn</a>
                 <button @click="$refs.aboutDialog.showModal()" type="button" th:text="#{hero.about.website}">About this site</button>
             </div>
-            <button type="button" class="intro-replay" data-intro-replay hidden><span class="replay-icon" aria-hidden="true">▷</span><span th:text="#{intro.replay}">Meet your next senior engineer</span><small>30s</small></button>
-            <a href="#experience"><span th:text="#{hero.scroll.experience}">Explore my experience</span><span aria-hidden="true">↓</span></a>
+            <div class="clients"><a href="#timeline-ahold">Ahold Delhaize</a><a href="#timeline-rabobank">Rabobank</a><a href="#timeline-medit">MedIT</a></div>
         </div>
     </div>
-    <th:block th:replace="~{fragments/home-page/architecture-opening :: opening}"></th:block>
     <dialog x-ref="aboutDialog" class="about-panel" aria-labelledby="about-title" @click="if ($event.target === $el) $el.close()">
         <div>
 

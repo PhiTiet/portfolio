@@ -1,0 +1,70 @@
+.clients { display: flex; gap: clamp(1rem, 3vw, 2.5rem); font-size: .9rem; font-weight: 600; letter-spacing: -.03em; }
+.hero-footnote .hero-links { font-size: .8rem; }
+.highlights { padding-block: 3rem 5rem; border-top: 1px solid var(--color-border-light); }
+.highlights .section-title { margin-bottom: 1.75rem; font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.stories h3 { display: flex; justify-content: space-between; gap: .5rem; margin: 1.15rem 0 .5rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.35; }
+.stories h3::after { content: '↗'; color: var(--color-accent); }
+.stories p { color: var(--color-text-secondary); font-size: .95rem; line-height: 1.65; }
+.preview { display: flex; align-items: center; justify-content: center; gap: 5%; border-radius: .9rem; aspect-ratio: 1.85; }
+.preview.recovery { color: #63cbf5; background: #192c38; }
+.preview.apps { background: #21312e; gap: 9%; }
+.preview.mortgage { color: #ff9f62; background: #2f2930; }
+html.light .recovery { color: #0074a5; background: #e5f5fc; }
+html.light .apps { background: #e3efe9; }
+html.light .mortgage { color: #bb4c12; background: #fff0e5; }
+.preview :is(img,svg) { width: 24%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.apps img { border-radius: 23%; box-shadow: 0 2px 4px #101b2314, 0 0 0 1px #101b2310; }
+.connection { position: relative; width: 14%; height: 2px; background: color-mix(in srgb,currentColor 32%,transparent); }
+.connection::after { content: ''; position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: currentColor; translate: -50% -50%; }
+#recommendations .quote-text { font-size: clamp(1.25rem, 2.25vw, 2rem); letter-spacing: -.035em; line-height: 1.4; }
+@container (max-width: 55rem) {
+    .stories { grid-template-columns: 1fr; max-width: 30rem; margin: auto; }
+    .highlights .section-title { text-align: center; }
+    .hero-layout + .hero-footnote { flex-direction: column; align-items: center; }
+    .hero-footnote .hero-links { justify-content: center; gap: .25rem .75rem; }
+}
+@container (max-width: 21rem) {
+    .hero-copy .hero-actions { gap: .5rem; }
+    .hero-actions [aria-hidden] { display: none; }
+    .hero-copy .hero-actions .button { padding-inline: .55rem; font-size: .8rem; gap: .35rem; }
+    .hero-footnote .hero-links { font-size: .7rem; }
+    .hero-layout .portrait { width: 6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:not(:has(:target)) .hero-name span { display: inline-block; transform-origin: .16em .8em; animation: signature .8s cubic-bezier(.4,0,.2,1); }
+    html:not(:has(:target)) .portrait img { animation: settle .5s var(--ease-out); }
+    .stories h3::after { transition: transform .2s var(--ease-out); }
+    .stories a:is(:hover,:focus-visible) h3::after { transform: translate(2px,-2px); }
+    .preview[data-revealed] .connection::after { animation: transmit .58s ease-in-out; }
+    .products .project-card[data-revealed] { animation: lift-card .32s var(--ease-out); }
+    .preview[data-revealed] svg { animation: confirm .36s .26s var(--ease-out); }
+    .apps[data-revealed] img { animation: confirm .4s var(--ease-out); }
+    .apps[data-revealed] img:last-child { animation-delay: .08s; }
+    @supports (animation-timeline: view()) {
+        .hero-layout .portrait { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+        .timeline::after { animation: progress linear both; animation-timeline: view(); animation-range: cover 12% cover 90%; }
+    }
+    .envelope .flap { transform-origin: 50% 22px; transition: transform .35s var(--ease-out); }
+    .envelope:is(:hover,:focus-visible) .flap { transform: rotateX(155deg); }
+    .photo-active { animation: settle .45s var(--ease-out); }
+}
+@keyframes transmit {
+    0% { left: 0; opacity: 0; }
+    20%, 65% { opacity: 1; }
+    80% { left: 100%; opacity: 0; }
+    81% { left: 50%; opacity: 0; }
+    100% { opacity: 1; }
+}
+@keyframes lift-card { from { transform: translateY(6px); } }
+@keyframes confirm { 45% { transform: translateY(-3px) scale(1.035); } }
+@keyframes drift { to { translate: 0 2.5rem; } }
+@keyframes signature {
+    0% { transform: translate(-2.93em,.15em) scale(0); }
+    20% { transform: translate(-2.88em,.15em) scale(.7); }
+    52% { transform: translate(-1.28em,.15em) scale(10,.23); }
+    78% { transform: translate(0,.15em) scale(.75); }
+    100% { transform: none; }
+}
+@keyframes progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes settle { from { transform: translateY(1rem); opacity: 0; } }

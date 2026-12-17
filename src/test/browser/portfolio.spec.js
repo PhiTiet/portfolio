@@ -17,11 +17,10 @@ test('portfolio reflows and passes automated accessibility checks', { tag: '@lay
     await expect(page.locator('.scroll-to-top')).not.toBeVisible();
     expect(await page.pageErrors()).toEqual([]);
     await expect(page.locator('.hero > .container .portrait img')).toBeVisible();
-    await expect(page.locator('#hobbies .chess-scene')).toBeVisible();
 });
 
 test('work reveals on scroll only when motion is allowed', async ({ page }) => {
-    const card = page.locator('#project-ahold');
+    const card = page.locator('#timeline-ahold');
     await expect(card).toHaveCSS('opacity', '1');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.reload({ waitUntil: 'commit' });
@@ -31,11 +30,13 @@ test('work reveals on scroll only when motion is allowed', async ({ page }) => {
     await expect(card).toHaveCSS('opacity', '1');
 });
 
-test('chess controls support stepping and reset', async ({ page }) => {
-    await page.locator('[data-scene-next]').click();
-    await expect(page.locator('[data-scene-notation]')).toHaveText('1. e4');
-    await page.locator('[data-scene-reset]').click();
-    await expect(page.locator('[data-scene-notation]')).toHaveText('Starting position');
+test('each employer has a working logo', { tag: '@layout' }, async ({ page }) => {
+    const employers = page.locator('.career-employer');
+    await expect(employers.locator('img')).toHaveCount(await employers.count());
+    for (const logo of await employers.locator('img').all()) {
+        await logo.scrollIntoViewIfNeeded();
+        await logo.evaluate(image => image.decode());
+    }
 });
 
 test('career details, recommendations, and about dialog support keyboard interaction', async ({ page }) => {

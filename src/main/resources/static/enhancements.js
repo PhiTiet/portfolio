@@ -48,7 +48,8 @@
     if (window.location.hash) {
       var target = document.getElementById(window.location.hash.slice(1));
       if (target) {
-        if (target.tagName === 'DETAILS') target.open = true;
+        var entry = target.closest('details');
+        if (entry) entry.open = true;
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }
@@ -79,8 +80,8 @@
   }
 
   var REVEAL_TARGETS = [
-    '.section-heading', '#recommendations .section-body', '.career-entry', '.skill-item', '.expertise-card',
-    '.project-group-title', '.project-card', '.oss-list li', '.certificate-card',
+    '.preview', '.section-heading', '.career-entry', '.tool-group', '.education article',
+    '.project-card', '.oss-list li',
     '.hobbies-layout > *', '.contact-intro', '.contact-form-panel'
   ].join(', ');
 
@@ -94,12 +95,12 @@
     };
     var observer = new IntersectionObserver(function(entries) {
       entries.filter(function(entry) { return entry.isIntersecting; }).forEach(function(entry, index) {
-        reveal(entry.target, Math.min(index, 4) * 80);
+        reveal(entry.target, Math.min(index, 3) * 55);
         observer.unobserve(entry.target);
       });
     }, { rootMargin: '-64px 0px -8% 0px', threshold: 0.12 });
     targets.forEach(function(target) {
-      target.setAttribute('data-scroll-reveal', '');
+      if (!target.matches('.preview, .project-card')) target.setAttribute('data-scroll-reveal', '');
       observer.observe(target);
     });
     document.documentElement.classList.add('scroll-motion');

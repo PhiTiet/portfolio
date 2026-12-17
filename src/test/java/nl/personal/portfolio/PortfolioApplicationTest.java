@@ -56,7 +56,7 @@ class PortfolioApplicationTest {
     private DiscordWebhookClient webhook;
 
     @ParameterizedTest
-    @CsvSource({"/,en,Hire me.,A live Android app,Storage employee", "/nl/,nl,Huur mij in.,Een live Android-app,Magazijnmedewerker"})
+    @CsvSource({"/,en,Selected work,Pick a deck,Storage employee", "/nl/,nl,Een greep uit mijn werk,Kies een thema,Magazijnmedewerker"})
     void rendersLocalizedPortfolio(String path, String language, String heading, String projectDescription, String jobTitle) throws Exception {
         mvc.perform(get(path))
                 .andExpect(status().isOk())

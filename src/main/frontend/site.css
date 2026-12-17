@@ -1,7 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../resources/templates";
 @source "../resources/static/*.js";
-@import "./architecture-opening.css";
+@import "./highlights.css";
+@import "./portfolio.css";
 @import "./disco.css";
 
 @font-face {
@@ -116,17 +117,18 @@ p { text-wrap: pretty; }
 .theme-toggle { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: var(--color-text-secondary); }
 .theme-toggle:hover { background: var(--color-bg-secondary); }
 .hero { --hero-headline: var(--color-accent); --hero-action: var(--color-action); --hero-action-contrast: var(--color-action-contrast); padding-block: 4rem 0; }
-.hero-layout { position: relative; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: 5rem; width: 100%; max-width: 65rem; margin-inline: auto; min-height: 30rem; padding-bottom: 3rem; }
+.hero-layout { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 3rem; padding-block: 1rem 5rem; }
 .hero-copy { min-width: 0; }
 .eyebrow, .badge { display: block; color: var(--section-accent, var(--color-accent)); font-size: 0.6875rem; line-height: 1.5; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-.hero-heading > .eyebrow { margin-bottom: 1.5rem; font-size: 0.875rem; }
-.hero .hero-name { font-size: clamp(4rem, 8vw, 8rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.065em; margin: 0; color: var(--hero-headline); }
-.hero-role { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.04em; margin-top: 1.25rem; }
-.hero-description { max-width: 38ch; font-size: 0.875rem; line-height: 1.85; color: var(--color-text-secondary); margin-top: 1.5rem; }
+.hero .hero-name { font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.075em; margin: 0; }
+.hero-name span, .hero-description a:hover { color: var(--color-accent); }
+.hero-role { font-size: clamp(1.4rem, 2.35vw, 2.1rem); font-weight: 500; letter-spacing: -0.04em; margin-top: 1rem; }
+.hero-description { max-width: 49ch; font-size: 1.1rem; line-height: 1.65; color: var(--color-text-secondary); margin-top: 1.25rem; }
+.hero-description a { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .25em; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-block: 2rem 0; }
 .hero-actions .btn-accent { background: var(--hero-action); color: var(--hero-action-contrast); font-size: 0.875rem; }
 .hero-actions .btn-accent:hover { filter: brightness(1.08); }
-.hero-actions .button-secondary { border-color: transparent; font-size: 0.875rem; color: var(--color-text-secondary); }
+.hero-actions .button-secondary { font-size: 0.875rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 1.5rem; padding: 0.7rem 1.1rem; min-height: 2.75rem; border: 1px solid transparent; border-radius: 0.5rem; font-size: 0.8125rem; font-weight: 600; transition: background 160ms, border-color 160ms; }
 .btn-accent { background: var(--color-action); color: var(--color-action-contrast); }
 .btn-accent:hover { background: var(--color-action-hover); color: var(--color-action-contrast); }
@@ -136,8 +138,8 @@ p { text-wrap: pretty; }
 .hero-links a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; }
 .hero-links button { min-height: 2rem; font-size: inherit; }
 .hero-links button:hover { color: var(--color-accent); }
-.portrait { position: relative; inset: auto; width: 100%; max-width: 18rem; }
-.portrait img { width: 100%; height: 21rem; object-fit: cover; object-position: 50% 35%; border-radius: 9rem 9rem 1rem 1rem; background: var(--color-bg-tertiary); }
+.portrait { width: 100%; max-width: 22rem; justify-self: center; }
+.portrait img { width: 100%; height: auto; border-radius: 1rem; }
 .hero-footnote { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--color-border-light); padding-block: 1.25rem; font-size: 0.6875rem; color: var(--color-text-muted); }
 .hero-footnote > a { display: flex; gap: 1rem; align-items: center; }
 .chess-scene { grid-column: 1 / -1; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.5rem 1.25rem; width: 100%; margin: 0; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-bg-card); }
@@ -325,7 +327,7 @@ html.light .career-highlight { background: var(--color-bg-secondary); }
 }
 
 @container (max-width: 55rem) {
-    .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; min-height: 0; padding-bottom: 2rem; }
+    .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 0 2rem; }
     .hero-copy { text-align: center; }
     .hero .hero-name { font-size: clamp(3rem, 9cqi, 4rem); }
     .hero-heading { min-width: 0; }
@@ -333,8 +335,7 @@ html.light .career-highlight { background: var(--color-bg-secondary); }
     .hero-role { font-size: 1.25rem; margin-top: 0.75rem; }
     .hero-description { margin-inline: auto; }
     .hero-actions { justify-content: center; }
-    .portrait { width: 6rem; margin-inline: auto; }
-    .portrait img { height: 7.5rem; border-radius: 4rem 4rem 0.75rem 0.75rem; }
+    .portrait { grid-row: 1; width: 8rem; }
     .section-layout { grid-template-columns: 1fr; gap: 2rem; }
     .section-heading { max-width: 38rem; }
     .career-entry summary { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 1rem; }
@@ -357,22 +358,11 @@ html.light .career-highlight { background: var(--color-bg-secondary); }
     .recommendation-active { animation: section-enter 250ms var(--ease-out); }
     @keyframes section-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-    .scroll-motion [data-scroll-reveal]:not([data-revealed]) { opacity: 0; }
-    .scroll-motion [data-revealed] { animation: scroll-rise 700ms var(--ease-out) var(--reveal-delay, 0ms) both; }
-    .scroll-motion .project-card[data-revealed], .scroll-motion .certificate-card[data-revealed] { animation-name: scroll-card; animation-duration: 800ms; }
+    .scroll-motion [data-scroll-reveal]:not([data-revealed]):not(:focus-within) { opacity: 0; }
+    .scroll-motion [data-scroll-reveal][data-revealed] { animation: scroll-rise 320ms var(--ease-out) var(--reveal-delay, 0ms) backwards; }
     .scroll-motion .career-entry[data-revealed], .scroll-motion .oss-list li[data-revealed] { animation-name: scroll-slide; }
-    .scroll-motion .project-card[data-revealed] .project-tag { animation: scroll-pop 400ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 300ms) both; }
-    .scroll-motion .project-card[data-revealed] .project-tag:nth-child(2) { animation-delay: calc(var(--reveal-delay, 0ms) + 360ms); }
-    .scroll-motion .project-card[data-revealed] .project-tag:nth-child(3) { animation-delay: calc(var(--reveal-delay, 0ms) + 420ms); }
-    .scroll-motion .project-card[data-revealed] .project-tag:nth-child(4) { animation-delay: calc(var(--reveal-delay, 0ms) + 480ms); }
-    .scroll-motion .project-card[data-revealed] .project-tag:nth-child(n+5) { animation-delay: calc(var(--reveal-delay, 0ms) + 540ms); }
-    .scroll-motion .project-card[data-revealed] .icon-box { animation: scroll-pop 500ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) both; }
-    .scroll-motion .project-group-title[data-revealed] > span:first-child { transform-origin: left; animation: scroll-draw 700ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms) both; }
-    .scroll-motion .skill-item[data-revealed] .progress-fill { transform-origin: left; animation: scroll-draw 1100ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms) both; }
     @keyframes scroll-rise { from { opacity: 0; translate: 0 1.5rem; } to { opacity: 1; translate: none; } }
-    @keyframes scroll-card { from { opacity: 0; translate: 0 2.5rem; scale: 0.96; } to { opacity: 1; translate: none; scale: none; } }
     @keyframes scroll-slide { from { opacity: 0; translate: -1.5rem 0; } to { opacity: 1; translate: none; } }
-    @keyframes scroll-pop { from { opacity: 0; scale: 0.8; } to { opacity: 1; scale: none; } }
     @keyframes scroll-draw { from { transform: scaleX(0); } to { transform: none; } }
 
     @supports (animation-timeline: scroll()) {
@@ -405,7 +395,7 @@ html.light .career-highlight { background: var(--color-bg-secondary); }
     .hero-layout { gap: 1rem; padding-bottom: 2rem; min-height: 0; }
     .hero .hero-name { font-size: clamp(3rem, 12vw, 4rem); }
     .hero-role { font-size: 1.125rem; }
-    .hero-description { max-width: none; font-size: 0.875rem; line-height: 1.75; margin-top: 0.75rem; }
+    .hero-description { font-size: 1rem; line-height: 1.6; margin-top: 0.75rem; }
     .hero-actions { margin-block: 1rem 0; gap: 1.25rem; }
     .chess-scene { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 0.5rem 0.85rem; padding: 0.85rem; }
     .chess-scene h3 { font-size: 0.75rem; }

@@ -1,19 +1,17 @@
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { STORAGE_KEY } from '../../main/frontend/architecture-opening.js';
 
-export async function openPortfolio(page, testInfo, { animated = false, seen = true, hash = '' } = {}) {
-    await page.addInitScript(({ theme, seen, key }) => {
+export async function openPortfolio(page, testInfo, { animated = false, hash = '' } = {}) {
+    await page.addInitScript(theme => {
         if (!localStorage.getItem('theme')) localStorage.setItem('theme', theme);
-        if (seen) sessionStorage.setItem(key, 'true');
-    }, { theme: testInfo.project.metadata.theme, seen, key: STORAGE_KEY });
+    }, testInfo.project.metadata.theme);
     await page.emulateMedia({ reducedMotion: animated ? 'no-preference' : 'reduce' });
     await page.goto(`${testInfo.project.metadata.language === 'nl' ? '/nl/' : '/'}${hash}`, { waitUntil: 'commit' });
     await expectPortfolioReady(page);
 }
 
 export async function expectPortfolioReady(page) {
-    await expect(page.locator('[data-intro-replay]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Phi Tiet');
     await page.waitForFunction(() => window.Alpine?.version);
 }
 
